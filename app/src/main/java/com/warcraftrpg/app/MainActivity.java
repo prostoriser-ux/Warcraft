@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -12,11 +13,13 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         webView = new WebView(this);
         webView.setWebViewClient(new WebViewClient());
+        webView.setWebChromeClient(new WebChromeClient());
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
         setContentView(webView);
-        webView.loadUrl("file:///android_asset/index.html");
+        webView.loadUrl("https://chyvnokysmdswduzdoww.supabase.co/functions/v1/warcraft-dnd-app");
     }
     @Override public void onBackPressed() {
         if (webView != null && webView.canGoBack()) webView.goBack();
